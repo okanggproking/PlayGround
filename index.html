@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bean & Bloom Cafe</title>
+<style>
+:root{--ink:#432b21;--cream:#fff3d6;--green:#607a52;--gold:#e9a84b;--red:#b9543f}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Trebuchet MS",sans-serif;background:#9bb98b;color:var(--ink);image-rendering:pixelated}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#game{width:100%;height:100%;position:relative;overflow:hidden;background:#a9c28b}
+#sky{position:absolute;left:0;top:0;width:100%;height:23%;background:linear-gradient(#91bfd1 0 70%,#cfe4ca 70%)}
+.cloud{position:absolute;width:70px;height:18px;border-radius:16px;background:#eaf2dd;box-shadow:18px -9px 0 #f7f4df,38px 1px 0 #eaf2dd}
+.cloud:after{content:"";position:absolute;left:-14px;top:9px;width:98px;height:10px;background:inherit;border-radius:10px}
+#shop{position:absolute;left:4%;right:4%;top:13%;bottom:8%;border:10px solid #5b3b2e;border-radius:8px;background:#dfb77d;box-shadow:0 8px 0 #3b2a24}
+#awning{position:absolute;left:-14px;right:-14px;top:-11px;height:58px;background:repeating-linear-gradient(90deg,#f1dec0 0 54px,#a45c48 54px 108px);border:8px solid #5b3b2e;border-radius:6px 6px 14px 14px;box-shadow:0 7px 0 rgba(67,43,33,.25)}
+#awning:after{content:"BEAN & BLOOM";position:absolute;left:50%;top:9px;transform:translateX(-50%);padding:5px 14px;background:#f7edcf;border:3px solid #5b3b2e;border-radius:3px;font-size:14px;font-weight:900;white-space:nowrap}
+#floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#b88a5d 0 76px,#c79a69 76px 152px);border-top:7px solid #7a5138}
+.wall{position:absolute;inset:58px 0 22% 0;background:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),#d6b77f;background-size:42px 42px}
+#counter{position:absolute;right:6%;bottom:18%;width:32%;height:24%;background:#a85f45;border:7px solid #57382c;border-radius:7px 7px 2px 2px;z-index:5;box-shadow:inset 0 12px #c77d57}
+#counter:before{content:"";position:absolute;left:-20px;right:-20px;top:-15px;height:18px;background:#7d4936;border:5px solid #57382c;border-radius:5px}
+#register{position:absolute;right:9%;bottom:43%;width:48px;height:30px;background:#ede1bd;border:5px solid #57382c;z-index:6;border-radius:4px}
+#register:after{content:"";position:absolute;width:18px;height:4px;background:#91a2a0;left:10px;top:7px}
+#menu-board{position:absolute;left:7%;top:24%;width:22%;height:16%;background:#59694e;border:7px solid #5b3b2e;z-index:2;color:#fff1bc;text-align:center;padding-top:9px;font-weight:bold;font-size:12px;box-shadow:4px 5px rgba(67,43,33,.14)}
+#menu-board span{display:block;color:#dce3b7;font-size:10px;font-weight:normal;margin-top:4px}
+.window{position:absolute;top:21%;width:18%;height:22%;background:#8eb6b3;border:7px solid #70513b;z-index:2;box-shadow:inset 0 0 0 5px #bdd7c8}
+.window:after{content:"";position:absolute;left:45%;top:0;width:7px;height:100%;background:#70513b}
+#window1{left:33%}#window2{right:31%}
+.plant{position:absolute;bottom:16%;z-index:4;width:44px;height:55px;background:#b36b49;border:5px solid #57382c;border-radius:2px 2px 10px 10px}
+.plant:before{content:"";position:absolute;left:-13px;bottom:42px;width:35px;height:35px;background:#71935e;border-radius:60% 10% 60% 10%;box-shadow:24px -6px 0 #638251,-5px -22px 0 #86a96a}
+#plant1{left:6%}#plant2{left:26%}
+#shelf{position:absolute;right:7%;top:24%;width:29%;height:9%;border:7px solid #6d4634;border-radius:3px;z-index:3}
+.bottle{position:absolute;bottom:7px;width:18px;height:24px;border:3px solid #57382c;border-radius:4px 4px 2px 2px}.b1{left:12px;background:#e8bb59}.b2{left:38px;background:#8ca074}.b3{left:64px;background:#b95a46}.b4{left:90px;background:#ede2b7}
+#tables{position:absolute;inset:0;z-index:4}.table{position:absolute;width:58px;height:35px;background:#9e6547;border:5px solid #57382c;border-radius:50%;z-index:4}.table:after{content:"";position:absolute;width:12px;height:28px;left:18px;top:27px;background:#654231;border:3px solid #57382c}.chair{position:absolute;width:28px;height:28px;background:#6f7d55;border:5px solid #57382c;border-radius:6px}
+#player{position:absolute;left:48%;bottom:12%;width:28px;height:48px;z-index:12;transition:left .12s,bottom .12s}
+.player-head{position:absolute;left:5px;top:0;width:20px;height:19px;background:#edbe92;border:4px solid #57382c;border-radius:8px}.player-hair{position:absolute;left:3px;top:-3px;width:24px;height:10px;background:#a56c45;border-radius:8px 8px 3px 3px}.player-body{position:absolute;left:3px;top:17px;width:24px;height:24px;background:#6d8a69;border:4px solid #57382c;border-radius:4px}.player-leg{position:absolute;top:39px;width:9px;height:9px;background:#4d3b31;border-radius:2px}.leg-l{left:4px}.leg-r{right:3px}
+.npc{position:absolute;width:30px;height:48px;z-index:8;transition:left 2s linear,top 2s linear}.npc .head{position:absolute;left:5px;width:21px;height:19px;border:4px solid #57382c;border-radius:8px}.npc .hair{position:absolute;z-index:2;left:3px;width:24px;height:9px;border-radius:8px 8px 2px 2px}.npc .body{position:absolute;left:3px;top:17px;width:24px;height:24px;border:4px solid #57382c;border-radius:4px}.npc .legs{position:absolute;top:39px;width:8px;height:9px;background:#4d3b31;left:5px;box-shadow:14px 0 #4d3b31}
+.bubble{position:absolute;z-index:30;max-width:180px;background:#fffaf0;border:4px solid #57382c;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:bold;box-shadow:4px 4px rgba(67,43,33,.15)}
+#hud{position:absolute;z-index:50;left:10px;right:10px;top:10px;height:54px;display:flex;align-items:center;gap:8px}
+.stat{height:42px;min-width:92px;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff5d5;border:4px solid #57382c;border-radius:9px;font-weight:900;box-shadow:3px 4px rgba(67,43,33,.18)}
+#daybox{margin-left:auto}.coin{width:20px;height:20px;border:3px solid #9a6527;border-radius:50%;background:#f1b84c}.heart{color:#b9543f;font-size:17px}
+#task{position:absolute;z-index:40;left:50%;bottom:12px;transform:translateX(-50%);background:#fff3d0;border:4px solid #57382c;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:bold;text-align:center}
+#panel{position:absolute;z-index:60;right:10px;top:66px;width:210px;background:#fff3d0;border:6px solid #57382c;border-radius:10px;padding:10px;box-shadow:5px 7px rgba(67,43,33,.2);transform:translateX(230px);transition:.25s}.open{transform:translateX(0)!important}
+#panel h3{margin:0 0 7px;text-align:center}.shopitem{width:100%;height:46px;margin:5px 0;border:4px solid #57382c;border-radius:7px;background:#ead69e;font-weight:bold;display:flex;align-items:center;justify-content:space-between;padding:0 8px}.shopitem:hover{background:#f5c876}.shopitem small{color:#6d6a50}
+#buttons{position:absolute;z-index:55;right:12px;bottom:12px;display:flex;gap:7px}#buttons button{width:52px;height:52px;border:4px solid #57382c;border-radius:10px;background:#fff3d0;font-size:20px;font-weight:bold}.dpad{display:none}
+@media(max-width:700px){#shop{left:1%;right:1%;top:16%;bottom:9%;border-width:7px}#awning{height:48px}#awning:after{font-size:11px}.wall{inset:48px 0 22% 0}.window{display:none}#menu-board{width:27%;left:5%}#counter{width:38%;right:3%}#shelf{right:3%;width:38%}.stat{min-width:72px;font-size:12px;height:38px}#hud{top:5px}#daybox{margin-left:auto}#panel{top:52px;width:190px}#task{bottom:68px;width:70%;font-size:11px}.dpad{display:grid;position:absolute;z-index:55;left:12px;bottom:10px;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,38px);gap:3px}.dpad button{border:3px solid #57382c;border-radius:7px;background:#fff3d0;font-size:16px}.dpad button:nth-child(1){grid-column:2}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}#buttons button{width:44px;height:44px}}
+@media(max-height:520px){#shop{top:11%;bottom:7%}#task{display:none}}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="sky"><div class="cloud" style="left:8%;top:38%"></div><div class="cloud" style="right:12%;top:25%;transform:scale(.8)"></div></div>
+  <div id="shop">
+    <div id="awning"></div><div class="wall"></div><div id="floor"></div>
+    <div id="menu-board">TODAY'S MENU<span>Latte  6  ·  Tea  4</span></div>
+    <div class="window" id="window1"></div><div class="window" id="window2"></div>
+    <div id="shelf"><i class="bottle b1"></i><i class="bottle b2"></i><i class="bottle b3"></i><i class="bottle b4"></i></div>
+    <div class="plant" id="plant1"></div><div class="plant" id="plant2"></div>
+    <div id="tables"></div><div id="counter"></div><div id="register"></div>
+    <div id="player"><div class="player-hair"></div><div class="player-head"></div><div class="player-body"></div><div class="player-leg leg-l"></div><div class="player-leg leg-r"></div></div>
+  </div>
+  <div id="hud"><div class="stat"><span class="coin"></span><span id="coins">24</span></div><div class="stat"><span class="heart">♥</span><span id="happiness">80%</span></div><div class="stat" id="daybox">DAY <span id="day">1</span></div></div>
+  <div id="task">Serve customers · Talk to a neighbor · Decorate!</div>
+  <div id="panel"><h3>Decor & Upgrade</h3><button class="shopitem" data-cost="12" data-item="plant">🌿 Plant <small>$12</small></button><button class="shopitem" data-cost="18" data-item="poster">🖼 Poster <small>$18</small></button><button class="shopitem" data-cost="25" data-item="lights">💡 Lights <small>$25</small></button><button class="shopitem" data-cost="30" data-item="machine">☕ Pro Brewer <small>$30</small></button></div>
+  <div id="buttons"><button id="shopBtn">🛍</button><button id="talkBtn">💬</button></div>
+  <div class="dpad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+</div>
+<script>
+const game=document.getElementById('game'),shop=document.getElementById('shop'),player=document.getElementById('player'),tableBox=document.getElementById('tables'),panel=document.getElementById('panel'),task=document.getElementById('task');
+let px=48,py=12,coins=24,happiness=80,day=1,decorateCount=0,served=0;
+const npcs=[];
+function placeTables(){tableBox.innerHTML='';[[23,33],[63,31],[38,62],[73,64]].forEach((p,i)=>{let t=document.createElement('div');t.className='table';t.style.left=p[0]+'%';t.style.top=p[1]+'%';let c=document.createElement('div');c.className='chair';c.style.left=(p[0]-5)+'%';c.style.top=(p[1]+8)+'%';tableBox.appendChild(t);tableBox.appendChild(c)});
+}
+placeTables();
+const dialogues=["This place feels so cozy!","The latte smells amazing.","I love the plants here.","Could you tell me a new story?","My morning is much better now."];
+function makeNPC(){let n=document.createElement('div');n.className='npc';n.innerHTML='<div class="hair"></div><div class="head"></div><div class="body"></div><div class="legs"></div>';shop.appendChild(n);let palette=[['#edbe92','#79594a','#7e9a67'],['#a87557','#c9a76b','#b65c50'],['#d79e75','#513b31','#667d96'],['#e8b38b','#b7a2b0','#718b64']][npcs.length%4];n.querySelector('.head').style.background=palette[0];n.querySelector('.hair').style.background=palette[1];n.querySelector('.body').style.background=palette[2];npcs.push(n);wander(n)}
+for(let i=0;i<3;i++)makeNPC();
+function wander(n){n.style.left=(12+Math.random()*72)+'%';n.style.top=(35+Math.random()*42)+'%';setTimeout(()=>wander(n),2200+Math.random()*1800)}
+function move(dx,dy){px=Math.max(8,Math.min(84,px+dx));py=Math.max(8,Math.min(70,py+dy));player.style.left=px+'%';player.style.bottom=py+'%';}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('pointerdown',()=>{let d=b.dataset.dir;move(d==='left'?-4:d==='right'?4:0,d==='down'?-4:d==='up'?4:0)}));
+window.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))move(-3,0);if(['ArrowRight','d','D'].includes(e.key))move(3,0);if(['ArrowUp','w','W'].includes(e.key))move(0,3);if(['ArrowDown','s','S'].includes(e.key))move(0,-3);if(e.key==='e'||e.key==='E')talk()});
+function talk(){let nearest=npcs.map(n=>n).sort((a,b)=>distance(a)-distance(b))[0];if(nearest&&distance(nearest)<30){let old=nearest.querySelector('.bubble');if(old)old.remove();let b=document.createElement('div');b.className='bubble';b.textContent=dialogues[Math.floor(Math.random()*dialogues.length)];nearest.appendChild(b);b.style.left='34px';b.style.top='-58px';setTimeout(()=>b.remove(),2600);happiness=Math.min(100,happiness+2);document.getElementById('happiness').textContent=happiness+'%' ;task.textContent='Nice conversation! Happiness +'+'2%'}}else{serve()} }
+function distance(n){let r=n.getBoundingClientRect(),p=player.getBoundingRect?.()||player.getBoundingClientRect();return Math.hypot(r.left-p.left,r.top-p.top)}
+function serve(){if(coins>=0){coins+=6;served++;document.getElementById('coins').textContent=coins;happiness=Math.min(100,happiness+1);document.getElementById('happiness').textContent=happiness+'%';task.textContent='Latte served! +$6';if(served%5===0){day++;document.getElementById('day').textContent=day;if(npcs.length<6)makeNPC()}}}
+document.getElementById('talkBtn').addEventListener('click',talk);document.getElementById('shopBtn').addEventListener('click',()=>panel.classList.toggle('open'));
+document.querySelectorAll('.shopitem').forEach(b=>b.addEventListener('click',()=>{let cost=+b.dataset.cost;if(coins<cost){task.textContent='Need $'+cost+' · serve more coffee!';return}coins-=cost;document.getElementById('coins').textContent=coins;decorateCount++;happiness=Math.min(100,happiness+5);document.getElementById('happiness').textContent=happiness+'%';let item=b.dataset.item;if(item==='plant'||item==='poster'||item==='lights'||item==='machine')addDecor(item);task.textContent=b.textContent.trim().split('$')[0]+' added! Happiness +5%'}));
+function addDecor(type){let d=document.createElement('div');d.style.position='absolute';d.style.zIndex='7';d.style.pointerEvents='none';if(type==='plant'){d.innerHTML='';d.className='plant';d.style.left=(70+decorateCount*5)+'%';d.style.bottom='23%';d.style.transform='scale(.75)'}else if(type==='poster'){d.style.left=(45+decorateCount*4)+'%';d.style.top='24%';d.style.width='42px';d.style.height='48px';d.style.background='#e8a257';d.style.border='5px solid #57382c';d.innerHTML='<span style="display:block;text-align:center;font-size:20px">☕</span>'}else if(type==='lights'){d.style.left='8%';d.style.right='8%';d.style.top='20%';d.style.height='16px';d.style.borderTop='4px dashed #f6ce65'}else{d.style.right='35%';d.style.bottom='37%';d.style.width='38px';d.style.height='38px';d.style.background='#c9c5b0';d.style.border='5px solid #57382c';d.style.borderRadius='7px'}shop.appendChild(d)}
+setInterval(()=>{if(Math.random()<.28){serve()}},5000);
+</script>
+</body>
+</html>
