@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101619" />
+  <title>BREACHLINE — Protokol Senyap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="scene" aria-label="Permainan first person"></canvas>
+    <div class="grain"></div>
+    <header class="topline"><div class="brand-mark">B<span>/</span>L</div><div class="mission-head"><b>BREACHLINE</b><span>OPERASI 04 · PROTOKOL SENYAP</span></div><div class="mission-state"><i></i><span id="mission-label">SIAP BERTUGAS</span></div></header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="compass"><div class="compass-label">ARAH</div><div class="compass-readout"><span id="heading">000</span><small>°</small><span class="compass-tick">N</span></div></div>
+      <div class="objective-card"><div class="eyebrow"><span class="pulse-dot"></span> OBJEKTIF MISI</div><div class="objective-title" id="objective-title">Amankan bukti di seluruh area</div><div class="objective-progress"><span id="objective-count">0 / 3</span><div class="progress-track"><i id="objective-bar"></i></div></div></div>
+      <div class="squad-card"><div class="eyebrow">UNIT · ECHO 2</div><div class="squad-members"><span class="member active">01</span><span class="member">02</span><span class="member">03</span></div><div class="squad-order" id="squad-order">MENUNGGU PERINTAH</div></div>
+      <div class="interaction" id="interaction"><span class="keycap">G</span><span id="interaction-text">INTERAKSI</span></div>
+      <div class="center-marker"><i></i><b></b><i></i></div>
+      <div class="bottom-left"><div class="stance-icon" id="stance-icon">▮</div><div><div class="eyebrow">POSTUR</div><strong id="stance-label">BERDIRI</strong></div><div class="divider"></div><div><div class="eyebrow">KONDISI</div><strong class="health"><i></i><i></i><i></i><i></i></strong></div></div>
+      <div class="bottom-right"><div class="ammo"><span id="ammo-current">12</span><small> / <span id="ammo-reserve">48</span></small></div><div class="ammo-label">9×19 MM · SEMI</div><div class="gear-row"><span id="flash-count">◈ 2</span><span id="light-state">☼ OFF</span></div></div>
+      <div class="status-message" id="status-message"></div>
+    </section>
+    <div id="start-screen" class="screen visible">
+      <div class="start-panel"><div class="eyebrow"><span class="pulse-dot"></span> SIMULASI TAKTIS · BUILD 0.4</div><h1>BREACH<span>LINE</span></h1><p class="subtitle">PROTOKOL SENYAP</p><p class="intro">Gudang tua. Tiga ruang belum diamankan. Amankan bukti, kendalikan situasi, lalu ekstrak tim dengan selamat.</p><div class="briefing-grid"><div><b>01</b><span>IDENTIFIKASI<br/>ANCAMAN</span></div><div><b>02</b><span>AMANKAN<br/>BUKTI</span></div><div><b>03</b><span>EKSTRAK<br/>DENGAN SELAMAT</span></div></div><button id="deploy-button">MULAI OPERASI <span>↗</span></button><div class="start-hint">KLIK UNTUK MENGUNCI KURSOR · WASD UNTUK BERGERAK</div></div>
+      <div class="start-controls"><div><kbd>W A S D</kbd><span>GERAK</span></div><div><kbd>Q / E</kbd><span>LEAN</span></div><div><kbd>G</kbd><span>INTERAKSI</span></div><div><kbd>F</kbd><span>PERINTAH / MENYERAHKAN</span></div></div>
+    </div>
+    <div id="pause-screen" class="screen"><div class="pause-panel"><div class="eyebrow">OPERASI DIJEDA</div><h2>SIAP KEMBALI?</h2><p>Klik atau tekan <kbd>ESC</kbd> untuk melanjutkan.</p><button id="resume-button">LANJUTKAN OPERASI</button></div></div>
+    <div id="end-screen" class="screen"><div class="pause-panel"><div class="eyebrow" id="end-kicker">LAPORAN MISI</div><h2 id="end-title">OPERASI SELESAI</h2><p id="end-copy"></p><button id="restart-button">ULANGI OPERASI</button></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="command-hint">1 HOLD <span>·</span> 2 IKUTI <span>·</span> 3 STACK <span>·</span> 4 CLEAR <span>·</span> X SENTER <span>·</span> 5 FLASH</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
